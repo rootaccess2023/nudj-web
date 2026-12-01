@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Never commit secrets, keys or database dumps
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+*.sql
+*.dump
