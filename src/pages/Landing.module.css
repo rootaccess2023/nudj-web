@@ -5,7 +5,7 @@
 .page {
   --ink: #10201b;
   --body: #4a5f58;
-  --muted: #6b7d76;
+  --muted: #5f6f68;
   --paper: #f7f9f8;
   --line: #e3e9e6;
   --mint: #e3f3ea;
@@ -295,3 +295,6 @@
   .plus { transition: none; }
   .pill, .dot, .dot::after { animation: none; }
 }
+
+/* Read by screen readers, not shown. */
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
