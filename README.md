@@ -12,6 +12,8 @@ npm run lint
 npm run build      # outputs to dist/
 ```
 
+Deploying: see [DEPLOY.md](DEPLOY.md).
+
 Never commit keys, `.env` files or database dumps; `.gitignore` blocks the usual ones.
 
 ## Settings
