@@ -47,10 +47,11 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6825964182';
 /** The web app isn't live yet: while false, the Web section and every Log in link stay hidden. */
 const WEB_APP_LIVE = false;
 /**
- * Where the desktop QR code sends a phone. vercel.json redirects it to the App Store;
- * point it at the right store per device once Android is out. Change with qr.svg.
+ * What the desktop QR code (qr.svg) encodes. Change both together:
+ *   npx qrcode@1.5.4 --type svg --error M --qzone 0 -o src/assets/landing/icons/qr.svg "<url>"  (then set its stroke to #0e2a22)
+ * Once Android is out and the site is live, switch to https://nudj.app/get (the redirect in vercel.json).
  */
-const DOWNLOAD_URL = 'https://nudj.app/get';
+const DOWNLOAD_URL = APP_STORE_URL;
 
 /*
  * Proof band: shown only once there's something real to put in it.
