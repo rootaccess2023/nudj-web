@@ -1,0 +1,17 @@
+/* The app's palette (nudj-expo constants/theme.ts) as CSS tokens. */
+:root {
+  --primary: #0f7a5a;
+  --primary-dark: #075b43;
+  --bg: #fafcfb;
+  --text: #16201c;
+  --text-2: #5f6f68;
+  --font: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.45; }
+a { color: var(--primary); }
+button { font: inherit; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
