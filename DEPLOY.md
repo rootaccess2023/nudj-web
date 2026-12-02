@@ -6,7 +6,7 @@ Every push to `main` deploys to the live site; every pull request gets its own p
 ## What's already set up in the repo
 
 - `vercel.json`
-  - Any path (like `/privacy`) loads the app, so links opened directly work.
+  - Any path (like `/privacy-policy`) loads the app, so links opened directly work.
   - Files in `/assets/` are cached for a year; their names change on every build.
   - Basic security headers.
 - `.github/workflows/ci.yml`: typecheck, lint and build on every push to `main` and every pull request.
@@ -22,7 +22,7 @@ Every push to `main` deploys to the live site; every pull request gets its own p
 3. Vercel detects **Vite**. Leave the build settings as they are:
    build command `npm run build`, output directory `dist`.
 4. Under **Environment Variables**, add `VITE_SITE_URL`: your address with no trailing slash, e.g. `https://nudj.app`.
-5. Click **Deploy**. You get a `*.vercel.app` link in about a minute. Check that `/privacy` and `/terms` open.
+5. Click **Deploy**. You get a `*.vercel.app` link in about a minute. Check that `/privacy-policy` and `/terms-of-use` open.
 
 ### 2. Connect your domain
 
@@ -43,4 +43,4 @@ Change it in `public/robots.txt`, `public/sitemap.xml` and the `VITE_SITE_URL` v
 - [ ] `DOWNLOAD_URL` in the same file, and `src/assets/landing/icons/qr.svg`, point to a page that works.
 - [ ] The Privacy Policy and Terms have been reviewed.
 - [ ] Paste the address into LinkedIn or WhatsApp and check that the preview shows the image.
-- [ ] Add the Privacy Policy URL (`/privacy`) and the support URL in App Store Connect.
+- [ ] Add the Privacy Policy URL (`/privacy-policy`) and the support URL in App Store Connect.

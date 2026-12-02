@@ -7,8 +7,11 @@ export function App() {
   return (
     <Routes>
       <Route index element={<LandingPage />} />
-      <Route path="privacy" element={<PrivacyPage />} />
-      <Route path="terms" element={<TermsPage />} />
+      <Route path="privacy-policy" element={<PrivacyPage />} />
+      <Route path="terms-of-use" element={<TermsPage />} />
+      {/* Short addresses, kept working. */}
+      <Route path="privacy" element={<Navigate to="/privacy-policy" replace />} />
+      <Route path="terms" element={<Navigate to="/terms-of-use" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

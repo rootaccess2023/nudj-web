@@ -658,8 +658,8 @@ export function LandingPage() {
             </div>
             <div>
               <p>Legal</p>
-              <Link to="/privacy">Privacy policy</Link>
-              <Link to="/terms">Terms</Link>
+              <Link to="/privacy-policy">Privacy policy</Link>
+              <Link to="/terms-of-use">Terms of use</Link>
             </div>
           </nav>
           <p className={styles.copyright}>© 2026 Nudj. Made by Paulo Oliver. Companies shown in the app screens are invented examples.</p>
