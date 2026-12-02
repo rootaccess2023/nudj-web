@@ -33,6 +33,8 @@ import stepShare from '@/assets/landing/step-share.webp';
 import stepTicked from '@/assets/landing/step-ticked.webp';
 import todayShot from '@/assets/landing/today.webp';
 import webTodayShot from '@/assets/landing/web-today.webp';
+import { Mark } from '@/components/Mark';
+import { CONTACT_EMAIL } from '@/site';
 import styles from './Landing.module.css';
 
 /*
@@ -137,16 +139,6 @@ const FAQ = [
   ['What happens when a company stops replying?', 'After a while without news, the application moves to Ghosted. You can send one last follow-up, keep waiting, or close it and move on.'],
   ['Will it fill my phone with notifications?', 'No. You get at most one daily reminder, at the time you pick, and only on days something is due. The Sunday recap and the Friday goal check-in each have their own switch in Profile.'],
 ];
-
-function Mark({ size = 32, ground = '#0F7A5A', ink = '#FFFFFF' }: { size?: number; ground?: string; ink?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
-      <rect width="36" height="36" rx="10" fill={ground} />
-      <rect x="6" y="20.5" width="17" height="5" rx="2.5" fill={ink} />
-      <circle cx="25.5" cy="14" r="5.5" fill={ink} />
-    </svg>
-  );
-}
 
 function Ticks({ items, color = '#0F7A5A', light }: { items: string[]; color?: string; light?: boolean }) {
   return (
@@ -258,8 +250,22 @@ function ToolTabs() {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const tool = TOOLS[index];
-  // The selected tool's clip loops; reduced motion gets its still only. Only the shown clip loads.
+  // The selected tool's clip loops; reduced motion gets its still only. Only the shown clip loads,
+  // and not until the section is about to scroll into view.
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      observer.disconnect();
+    }, { rootMargin: '400px 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   function select(i: number) {
@@ -289,7 +295,7 @@ function ToolTabs() {
   }
 
   return (
-    <div className={styles.toolBox}>
+    <div className={styles.toolBox} ref={box}>
       <div className={styles.tabs} role="tablist" aria-label="Tools" onKeyDown={onKeyDown}>
         {TOOLS.map((t, i) => (
           <button
@@ -321,7 +327,7 @@ function ToolTabs() {
           <Ticks items={tool.ticks} />
         </div>
         <div className={styles.panelArt} style={{ background: tool.bg }}>
-          <Phone src={tool.shot} alt={tool.alt} top={tool.top} className={styles.panelPhone} video={still ? undefined : tool.clip} videoRef={video} />
+          <Phone src={tool.shot} alt={tool.alt} top={tool.top} className={styles.panelPhone} video={still || !near ? undefined : tool.clip} videoRef={video} />
           {!still && (
             <button type="button" className={styles.playToggle} onClick={togglePlay} aria-label={paused ? `Play the ${tool.name} clip` : `Pause the ${tool.name} clip`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -408,6 +414,7 @@ function useHeroSequence() {
 }
 
 export function LandingPage() {
+  useEffect(() => { document.title = 'Nudj: every application, followed through'; }, []);
   const { heroRef, sparkRef, noteShown, ticked, pulse } = useHeroSequence();
   return (
     <div className={styles.page}>
@@ -475,7 +482,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="how" aria-label="How it works" className={styles.wrap}>
+        <section id="how" aria-labelledby="how-title" className={styles.wrap}>
+          <h2 id="how-title" className={styles.srOnly}>How it works</h2>
           <ol className={styles.steps}>
             {STEPS.map((s, i) => (
               <li key={s.title} className={styles.card}>
@@ -646,12 +654,12 @@ export function LandingPage() {
             <div>
               <p>Help</p>
               <a href="#faq">FAQ</a>
-              <a href="#top">Help and support</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>Help and support</a>
             </div>
             <div>
               <p>Legal</p>
-              <a href="#top">Privacy policy</a>
-              <a href="#top">Terms</a>
+              <Link to="/privacy">Privacy policy</Link>
+              <Link to="/terms">Terms</Link>
             </div>
           </nav>
           <p className={styles.copyright}>© 2026 Nudj. Made by Paulo Oliver. Companies shown in the app screens are invented examples.</p>

@@ -1,0 +1,27 @@
+.page { min-height: 100vh; background: #fff; color: #10201b; }
+.top { border-bottom: 1px solid #e6ece9; }
+.topInner, .main, .foot { max-width: 760px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.topInner { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #10201b; text-decoration: none; font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+.back { color: #0f7a5a; font-weight: 700; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+
+.main { padding-top: 48px; padding-bottom: 72px; }
+.main h1 { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -0.6px; }
+.updated { margin: 8px 0 32px; color: #5f6f68; font-size: 14px; }
+.main h2 { margin: 36px 0 10px; font-size: 20px; line-height: 28px; font-weight: 700; }
+.main p, .main li { font-size: 16px; line-height: 26px; color: #34463f; }
+.main p { margin: 0 0 12px; }
+.main ul { margin: 0 0 12px; padding-left: 22px; }
+.main li { margin-bottom: 6px; }
+.main strong { color: #10201b; }
+.main a { color: #0f7a5a; font-weight: 600; }
+
+.foot { padding-top: 24px; padding-bottom: 40px; border-top: 1px solid #e6ece9; display: flex; flex-wrap: wrap; gap: 8px 20px; color: #5f6f68; font-size: 14px; }
+.foot a { color: #34463f; text-decoration: none; font-weight: 600; }
+.foot a:hover { color: #0f7a5a; }
+
+@media (max-width: 600px) {
+  .main { padding-top: 32px; }
+  .main h1 { font-size: 30px; line-height: 38px; }
+}

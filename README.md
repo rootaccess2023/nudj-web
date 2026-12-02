@@ -13,3 +13,12 @@ npm run build      # outputs to dist/
 ```
 
 Never commit keys, `.env` files or database dumps; `.gitignore` blocks the usual ones.
+
+## Settings
+
+- `VITE_SITE_URL`: the public address, for link previews. Defaults to `https://nudj.app`; see `.env.example`.
+- `src/site.ts`: the contact email and the legal pages' "Last updated" date.
+- `src/pages/Landing.tsx`: `APP_STORE_URL`, `DOWNLOAD_URL` (the QR code) and `WEB_APP_LIVE`.
+- `public/robots.txt` and `public/sitemap.xml` name the domain too.
+
+`public/og-image.png` is the hero captured at 1200 × 630; recapture it when the hero changes.

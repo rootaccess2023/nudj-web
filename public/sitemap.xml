@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Change the domain if the site isn't at nudj.app (also in robots.txt). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nudj.app/</loc></url>
+  <url><loc>https://nudj.app/privacy</loc></url>
+  <url><loc>https://nudj.app/terms</loc></url>
+</urlset>
