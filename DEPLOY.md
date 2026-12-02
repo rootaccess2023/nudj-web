@@ -39,8 +39,8 @@ Change it in `public/robots.txt`, `public/sitemap.xml` and the `VITE_SITE_URL` v
 ## Before you announce it
 
 - [ ] `CONTACT_EMAIL` in `src/site.ts` is an address you read.
-- [ ] `APP_STORE_URL` in `src/pages/Landing.tsx` is the real App Store link.
-- [ ] `DOWNLOAD_URL` in the same file, and `src/assets/landing/icons/qr.svg`, point to a page that works.
+- [x] `APP_STORE_URL` in `src/pages/Landing.tsx` is the real App Store link.
+- [ ] `src/assets/landing/icons/qr.svg` encodes `DOWNLOAD_URL` (the App Store link). Scan it with a phone to check.
 - [ ] The Privacy Policy and Terms have been reviewed.
 - [ ] Paste the address into LinkedIn or WhatsApp and check that the preview shows the image.
 - [ ] Add the Privacy Policy URL (`/privacy-policy`) and the support URL in App Store Connect.

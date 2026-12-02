@@ -40,13 +40,18 @@ import styles from './Landing.module.css';
 /*
  * The signed-out home page (/): light and quiet, one accent, white cards.
  * Screens are the real app with invented company names.
- * The App Store link is a placeholder until the listing is live; Google Play is coming soon.
+ * Google Play is coming soon.
  */
-const APP_STORE_URL = '#get';
+/** No country in the path, so Apple sends each visitor to their own storefront. */
+const APP_STORE_URL = 'https://apps.apple.com/app/id6825964182';
 /** The web app isn't live yet: while false, the Web section and every Log in link stay hidden. */
 const WEB_APP_LIVE = false;
-/** Where the desktop QR code sends a phone: a page that redirects to the right store. Change with qr.svg. */
-const DOWNLOAD_URL = 'https://nudj.app/get';
+/**
+ * What the desktop QR code (qr.svg) encodes. Change both together:
+ *   npx qrcode@1.5.4 --type svg --error M --qzone 0 -o src/assets/landing/icons/qr.svg "<url>"  (then set its stroke to #0e2a22)
+ * Once Android is out and the site is live, switch to https://nudj.app/get (the redirect in vercel.json).
+ */
+const DOWNLOAD_URL = APP_STORE_URL;
 
 /*
  * Proof band: shown only once there's something real to put in it.
