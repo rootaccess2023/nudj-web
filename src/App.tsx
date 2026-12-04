@@ -11,6 +11,7 @@ const SignedInApp = lazy(() => import('@/SignedInApp'))
 const LoginPage = lazy(() => import('@/pages/Login').then((m) => ({ default: m.LoginPage })))
 const SignupPage = lazy(() => import('@/pages/Signup').then((m) => ({ default: m.SignupPage })))
 const ForgotPasswordPage = lazy(() => import('@/pages/ForgotPassword').then((m) => ({ default: m.ForgotPasswordPage })))
+const AccountDeletedPage = lazy(() => import('@/features/account/AccountDeletedPage').then((m) => ({ default: m.AccountDeletedPage })))
 const ResetPasswordPage = lazy(() => import('@/features/account/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })))
 
 export function App() {
@@ -24,6 +25,7 @@ export function App() {
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/password/reset" element={<ResetPasswordPage />} />
+          <Route path="/account-deleted" element={<AccountDeletedPage />} />
           {/* Open signed in or out. */}
           <Route path="/privacy-policy" element={<PrivacyPage />} />
           <Route path="/terms-of-use" element={<TermsPage />} />
