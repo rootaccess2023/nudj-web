@@ -39,7 +39,7 @@ Change it in `public/robots.txt`, `public/sitemap.xml` and the `VITE_SITE_URL` v
 
 ## The web app and nudj-rails
 
-Signed in, the site is the web app: Today, Applications and Messages now, the other tabs in later releases (until then they show
+Signed in, the site is the web app: Today, Applications, Messages and Tools now, Profile in a later release (until then they show
 “Coming to the web soon”). It talks to nudj-rails at `VITE_API_URL`, the same `/api/v1` API the phone app uses.
 
 What nudj-rails needs:
@@ -57,7 +57,7 @@ What nudj-rails needs:
   web client IDs, and nudj-rails accepting them. Until then, accounts made with Apple or Google can't log in on the web.
 
 Endpoints used so far: `auth/{login,signup,logout,me,password,password-reset,email}`, `dashboard`, `job-applications`
-(and their `updates`/`events`/`messages`/`draft`), `job-imports` (reading a pasted job-post link), `nudges`, `nudge-dismissals`, `weekly_goal`, `search-insights`, `tidy-up`, `interviews/…/prep`.
+(and their `updates`/`events`/`messages`/`draft`), `job-imports` (reading a pasted job-post link), `nudges`, `nudge-dismissals`, `weekly_goal`, `search-insights`, `tidy-up`, `ghosted`, `interviews` (and `…/prep`), `preps`.
 
 ## Before you announce it
 
