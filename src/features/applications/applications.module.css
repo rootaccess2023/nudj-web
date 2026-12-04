@@ -1,0 +1,190 @@
+/* Shared by the applications pages and dialogs. */
+
+/* Toast */
+.toast { position: fixed; z-index: 100; left: 50%; bottom: 28px; transform: translateX(calc(-50% + var(--sidebar) / 2)); max-width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: 14px; background: var(--text); color: #fff; font-size: 14.5px; box-shadow: 0 10px 30px rgba(22, 32, 28, 0.25); }
+.toastError { background: var(--error-text); }
+.toastAction { border: 0; background: none; color: #9fe3c6; font-weight: 800; font-size: 14.5px; cursor: pointer; padding: 4px 0; white-space: nowrap; }
+.toastError .toastAction { color: #fff; text-decoration: underline; }
+
+/* Bits */
+.kindTile { flex: none; display: flex; align-items: center; justify-content: center; }
+.tag { padding: 1px 6px; border-radius: 6px; background: var(--primary-light); color: var(--primary-dark); font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; }
+.context { display: flex; align-items: center; gap: 12px; padding-bottom: 4px; }
+.contextText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.contextText strong { font-size: 17px; }
+.fieldLabel { font-size: 14px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; }
+.chip:hover { border-color: var(--primary); }
+.chip[aria-checked='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip:disabled { opacity: 0.6; cursor: default; }
+.btnDanger { background: var(--error-text); color: #fff; }
+.btnDanger:hover { background: #8f1c13; }
+.btnDanger:disabled { opacity: 0.6; }
+.danger { color: var(--error-text) !important; }
+.iconButton { width: 40px; height: 40px; flex: none; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.iconButton:hover { background: var(--bg); }
+.menuWrap { position: relative; }
+.menu { position: absolute; z-index: 20; right: 0; top: 46px; min-width: 220px; padding: 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(22, 32, 28, 0.16); display: flex; flex-direction: column; }
+.menuItem { min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--text); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.menuItem:hover, .menuItem:focus-visible { background: var(--bg); }
+.textLink { min-height: 44px; padding: 0 4px; }
+.notice { padding: 10px 14px; border-radius: 12px; background: var(--fill); font-size: 14px; color: var(--text-2); }
+.noticeWarning { background: var(--warning-soft); color: var(--warning-text); }
+.hint { margin: 0; font-size: 14px; color: var(--text-2); }
+.switchRow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; }
+.switchRow input { width: 20px; height: 20px; accent-color: var(--primary); flex: none; }
+.optionIcon { width: 32px; height: 32px; flex: none; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.optionIconDanger { background: var(--error-light); color: var(--error-text); }
+.textarea { min-height: 110px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
+
+/* Next card */
+.next { padding: 20px; border-radius: 20px; background: var(--primary-light); display: flex; flex-direction: column; gap: 12px; border: 1px solid rgba(15, 122, 90, 0.1); }
+.nextQuiet { background: #f2f5f4; border-color: transparent; }
+.nextHead { display: flex; gap: 14px; align-items: flex-start; }
+.nextText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.7px; color: var(--primary); }
+.nextQuiet .eyebrow { color: var(--text-2); }
+.eyebrowOverdue { color: var(--error-text) !important; }
+.nextTitle { font-size: 20px; line-height: 26px; font-weight: 800; }
+.nextSub { margin: 0; color: var(--text-2); }
+.nextBody { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.readyChip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface); color: var(--primary-dark); font-weight: 700; font-size: 14px; }
+.toggles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.toggle { min-height: 44px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+.toggle:hover:not(:disabled) { border-color: var(--primary); }
+.toggle[aria-checked='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.toggle:disabled:not([aria-checked='true']) { opacity: 0.55; cursor: default; }
+.advice { margin: 0; font-weight: 600; color: var(--primary-dark); }
+.whiteRow { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: left; }
+button.whiteRow { cursor: pointer; color: var(--primary-dark); }
+button.whiteRow:hover { box-shadow: 0 0 0 1px var(--primary); }
+.progress { display: flex; align-items: center; gap: 10px; }
+.track { flex: 1; max-width: 260px; height: 6px; border-radius: 3px; background: rgba(15, 122, 90, 0.18); overflow: hidden; }
+.fill { height: 100%; border-radius: 3px; background: var(--primary); }
+.progressLabel { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+.also { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.7); color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.also:hover { background: #fff; }
+.alsoDot { width: 8px; height: 8px; border-radius: 4px; background: var(--primary); flex: none; }
+.alsoDotOverdue { background: var(--error-text); }
+
+/* Simple pages (Closed, Archive, Job post) */
+:global(.page).narrow { max-width: 760px; }
+.pageBack { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 700; text-decoration: none; }
+.closedRow { display: flex; align-items: center; gap: 14px; }
+.closedItem { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.closedActions { display: flex; gap: 4px; flex: none; }
+.restore { flex: none; display: inline-flex; align-items: center; text-decoration: none; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--primary); font-weight: 700; font-size: 15px; cursor: pointer; }
+.restore:hover { background: var(--primary-light); }
+.restore:disabled { opacity: 0.5; cursor: default; }
+.post { white-space: pre-line; line-height: 1.6; margin: 0; }
+
+@media (max-width: 720px) {
+  .closedActions { width: 100%; padding-left: 42px; }
+  .toast { transform: translateX(-50%); bottom: 84px; }
+  .toggles { grid-template-columns: 1fr; }
+}
+
+/* Form patterns */
+.dateWords { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.menuDivider { margin: 6px 4px; border: 0; border-top: 1px solid var(--hairline); }
+.autoText { min-height: 0; padding: 12px 14px; resize: vertical; line-height: 1.45; overflow-y: auto; }
+
+/* Next card: the offer gets its own accent; on phones the icon sits in the eyebrow line. */
+.nextOffer { background: linear-gradient(160deg, #e3f5ec 0%, var(--primary-light) 60%); border-color: rgba(15, 122, 90, 0.22); }
+.nextOffer .nextTitle { font-size: 22px; line-height: 28px; }
+.offerTile { flex: none; display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; }
+.bigTile { display: flex; flex: none; }
+.smallTile { display: none; }
+.eyebrow { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 600px) {
+  .bigTile { display: none; }
+  .smallTile { display: flex; }
+  .next { padding: 18px 16px; }
+}
+
+/* A small spinner for "Reading…" states. */
+.spinner { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+/* A saved job post: headings, paragraphs and bullet lists. */
+.postBody { display: flex; flex-direction: column; gap: 10px; line-height: 1.6; }
+.postBody p { margin: 0; }
+.postBody h3 { margin: 8px 0 0; font-size: 15px; line-height: 22px; font-weight: 700; }
+.postBody ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.closedMenu { display: none; }
+@media (max-width: 720px) {
+  .closedItem { flex-wrap: nowrap; }
+  .closedActions { display: none; }
+  .closedMenu { display: block; }
+}
+
+/* Free plan full */
+.limitMeter { display: flex; flex-direction: column; gap: 8px; }
+.limitTrack { height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; }
+.limitTrack div { height: 100%; background: var(--error-text); }
+.proBox { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--fill); font-size: 14.5px; }
+.proBadge { flex: none; padding: 2px 8px; border-radius: 7px; background: var(--pro); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; margin-top: 1px; }
+.noticeOverdue { background: var(--error-light); color: var(--error-text); font-weight: 600; }
+/* Log update's "More": two columns of compact rows on wide screens. */
+@media (min-width: 720px) {
+  .pickGrid { display: grid; grid-template-columns: 1fr 1fr; }
+  .pickGrid > :global(.row) { border-top: 1px solid var(--hairline); }
+  .pickGrid > :global(.row):nth-child(-n + 2) { border-top: 0; }
+  .pickGrid > :global(.row):nth-child(odd) { border-right: 1px solid var(--hairline); }
+  .pickGrid :global(.row-sub), .pickGrid :global(.chev) { display: none; }
+}
+.formFoot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 16px; margin-top: 4px; border-top: 1px solid var(--hairline); }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.outcomes :global(.btn) { padding: 0 10px; }
+.tips { padding: 14px 16px; border-radius: 14px; background: var(--fill); }
+.tipsHead { margin: 0 0 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.tips ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; }
+
+/* Next card: its icon always sits in a white tile (a mint tile vanishes on the mint card); overdue turns the card red. */
+.cardTile { background: var(--surface) !important; }
+.nextOverdue { background: var(--error-light); border-color: rgba(180, 35, 24, 0.35); }
+@media (max-width: 600px) { .outcomes { grid-template-columns: 1fr; } }
+.wideOnly { display: none !important; }
+@media (min-width: 1280px) { .wideOnly { display: inline-flex !important; } }
+.limitNotice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; }
+
+/* Offer advice: one line with More on phones. */
+.tipsText { margin: 0; font-size: 14.5px; }
+.tipsMore { display: none; min-height: 32px; padding: 0; }
+@media (max-width: 600px) {
+  .tipsFolded { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tipsFolded + .tipsMore { display: inline-flex; }
+}
+
+/* Simple pages: the list beside them already leads back. */
+@media (min-width: 861px) { .pageBack { display: none; } }
+
+/* Log update's More grid: descriptions under each, and an odd last item spans both columns. */
+@media (min-width: 720px) {
+  .pickGrid { flex: none; }
+  .pickGrid :global(.row-sub) { display: block; }
+  .pickGrid > :global(.row) { align-items: flex-start; padding-top: 14px; padding-bottom: 14px; }
+  .pickGrid > :global(.row):last-child:nth-child(odd) { grid-column: span 2; border-right: 0; }
+}
+
+/* Menus: one stroke weight for every icon. */
+.menuItem svg { stroke-width: 1.75; }
+
+/* Offers stand out from routine next steps: a gold edge and tile. */
+.nextOffer { box-shadow: inset 5px 0 0 var(--offer-gold, #a87813); }
+.nextOffer .offerTile { background: var(--offer-gold, #a87813); }
+
+/* A field the pasted link filled in, until it's edited. */
+.fromLink { margin-left: 8px; vertical-align: 1px; }
+.labelRow { display: flex; align-items: center; }
+
+/* Job post: a faint outline of what gets kept (no post saved yet). */
+.preview { padding: 24px; display: flex; flex-direction: column; gap: 14px; opacity: 0.55; }
+.previewTitle { width: 45%; height: 14px; border-radius: 7px; background: var(--fill); }
+.previewFacts { font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.previewSection { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-2); }
+.previewLine { height: 8px; border-radius: 4px; background: var(--fill); }
+@media (max-width: 860px) { .preview { display: none; } }
