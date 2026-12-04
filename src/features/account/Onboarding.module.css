@@ -1,0 +1,87 @@
+.screen { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 40px; background: var(--bg); }
+.column { flex: 1; width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 24px; }
+.form { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.topBar { min-height: 44px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.topBar > :first-child { justify-self: start; }
+.topBar > :last-child { justify-self: end; }
+.spacer { width: 44px; }
+.textButton { min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; background: none; color: var(--primary); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.textButton:disabled { color: var(--text-2); cursor: default; }
+.ctas { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.intro { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.step { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 40px; animation: fade 0.25s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } }
+.art { width: 100%; max-width: 340px; align-self: center; }
+.copy { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.copy h1, .copyLeft h1 { font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px; }
+.copy p, .copyLeft p { margin: 0; color: var(--text-2); font-size: 16px; }
+.copyLeft { display: flex; flex-direction: column; gap: 8px; }
+.footer { display: flex; flex-direction: column; gap: 20px; }
+.dots { display: flex; justify-content: center; gap: 8px; }
+.dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--text-2); opacity: 0.4; transition: width 0.2s; }
+.dots span[data-active] { width: 20px; background: var(--primary); opacity: 1; }
+.cta { min-height: 50px; font-size: 16px; }
+.small { margin: 4px 0 0; text-align: center; font-size: 13.5px; color: var(--text-2); }
+
+.goalIcon { align-self: center; width: 56px; height: 56px; border-radius: 28px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+.stepper { padding: 20px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+.stepper p { margin: 0; text-align: center; font-size: 13.5px; color: var(--text-2); }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.quick button {
+  min-height: 56px; padding: 6px 4px; border-radius: 14px; border: 1px solid var(--input-border); background: var(--surface);
+  font: inherit; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.quick strong { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.quick span { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.quick button[aria-checked='true'] { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+
+/* Mock-ups */
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.mock { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.behind { opacity: 0.6; margin: 0 16px; }
+.mockRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.lines { flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.lines span { height: 8px; border-radius: 4px; background: var(--border); }
+.lines span[data-strong] { height: 10px; background: var(--text-2); opacity: 0.35; }
+.lines strong { font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.nextAction { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.arrow { width: 18px; height: 18px; border-radius: 9px; background: var(--primary); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.nudge { border-left: 3px solid var(--primary); }
+.nudge strong { font-size: 17px; }
+.nudgeButton { margin-top: 4px; align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 600; }
+.event { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.event + .event { border-top: 1px solid var(--border); }
+.date { width: 44px; padding: 4px 0; border-radius: 10px; background: var(--primary-light); color: var(--primary-dark); display: flex; flex-direction: column; align-items: center; }
+.date small { font-size: 11px; font-weight: 600; }
+.date strong { font-size: 17px; }
+
+/* Wider screens: the step sits in the middle with its button right under it, not pinned to the bottom. */
+@media (min-width: 768px) {
+  .step { flex: none; margin-top: auto; }
+  .step + .footer { margin-bottom: auto; padding-bottom: 6vh; }
+  .form { flex: none; margin: auto 0; padding-bottom: 6vh; }
+  .art { max-width: 400px; }
+}
+
+/* Desktop: the intro slides go side by side, art on the left, copy and button on the right. */
+@media (min-width: 1024px) {
+  /* The top bar shares the grid's width, so Back sits over the art and Skip over the copy's right edge. */
+  .column[data-wide] { max-width: 960px; }
+  .intro {
+    flex: none; margin: auto 0; padding-bottom: 6vh;
+    display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 72px; row-gap: 36px;
+  }
+  .intro .step { display: contents; }
+  .intro .art { grid-row: 1 / 3; align-self: center; max-width: 440px; animation: fade 0.25s ease-out; }
+  /* Intro slides only: the name and goal steps keep their centred copy, as on phone. */
+  .intro .copy { align-self: end; text-align: left; gap: 12px; animation: fade 0.25s ease-out; }
+  .intro .copy h1 { font-size: 36px; }
+  .intro .copy p { font-size: 18px; }
+  /* Next spans the copy column, ending where the heading does. */
+  .intro .footer { align-self: start; margin: 0; padding: 0; }
+  .intro .dots { justify-content: flex-start; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .intro .art, .intro .copy { animation: none; }
+}

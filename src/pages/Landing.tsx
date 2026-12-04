@@ -34,7 +34,7 @@ import stepTicked from '@/assets/landing/step-ticked.webp';
 import todayShot from '@/assets/landing/today.webp';
 import webTodayShot from '@/assets/landing/web-today.webp';
 import { Mark } from '@/components/Mark';
-import { CONTACT_EMAIL } from '@/site';
+import { APP_STORE_URL, CONTACT_EMAIL } from '@/site';
 import styles from './Landing.module.css';
 
 /*
@@ -42,8 +42,6 @@ import styles from './Landing.module.css';
  * Screens are the real app with invented company names.
  * Google Play is coming soon.
  */
-/** No country in the path, so Apple sends each visitor to their own storefront. */
-const APP_STORE_URL = 'https://apps.apple.com/app/id6825964182';
 /** The web app isn't live yet: while false, the Web section and every Log in link stay hidden. */
 const WEB_APP_LIVE = false;
 /**

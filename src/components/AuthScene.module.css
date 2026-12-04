@@ -1,0 +1,69 @@
+/* Desktop: the scene on the left, the form on the right. Phones: the scene on top, the form on a sheet over it. */
+.screen { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, 540px); align-items: start; }
+
+/*
+ * Desktop: the scene stays put while the form scrolls, so its headline is always on screen. The picture fills the
+ * space above the headline, cropped around its subject (each scene's band in AuthScene.tsx). The headline gets its
+ * own band of the scene's ground colour (the colour along the picture's bottom edge), so it never crowds the picture.
+ */
+.scene {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 460px; overflow: hidden; display: flex; flex-direction: column; color: #fff;
+  background: var(--sky);
+}
+.art { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: size; }
+.frame { position: absolute; inset: 0; }
+.picture, .cropped { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: rise 0.6s ease-out both; }
+.copy { position: relative; z-index: 1; background: var(--ground); padding: clamp(20px, 3vh, 36px) clamp(24px, 4vw, 56px) clamp(28px, 5vh, 56px); }
+/*
+ * A picture used without its bottom strip (`keep`): a box with the kept part's shape covers the space, placed by the
+ * scene's focus (as object-fit: cover and object-position would), and the picture hangs from its top, overflowing below.
+ */
+.cropBox {
+  --k: var(--keep); --ratio: calc(var(--pw) / (var(--ph) * var(--k)));
+  --w: max(100cqw, 100cqh * var(--ratio)); --h: max(100cqh, 100cqw / var(--ratio));
+  position: absolute; width: var(--w); height: var(--h);
+  left: calc((100cqw - var(--w)) * var(--fx)); top: calc((100cqh - var(--h)) * var(--fy));
+}
+.cropped { height: calc(100% / var(--k)); bottom: auto; object-fit: fill; }
+/* Blends the picture's bottom edge into the band. */
+.copy::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 40px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
+.title { margin: 0; max-width: 620px; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; color: #fff; text-wrap: balance; }
+.line { margin: 12px 0 0; max-width: 620px; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.4; color: rgba(255, 255, 255, 0.92); }
+
+/* The logo in the scene's top-left corner. A faint shade along the top keeps it readable on the paler skies. */
+.scene::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 130px; background: linear-gradient(to bottom, rgba(10, 25, 20, 0.3), transparent); pointer-events: none; }
+.logo { position: absolute; top: 16px; left: clamp(16px, 2.4vw, 32px); z-index: 2; height: 40px; display: flex; align-items: center; padding: 0 6px; margin-left: -6px; border-radius: 8px; text-decoration: none; filter: drop-shadow(0 1px 3px rgba(10, 25, 20, 0.3)); }
+.logo:hover { opacity: 0.85; }
+.logo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* The form side: a faint wash of the scene's sky, and its ground colour on focus. The form sits in the middle of tall windows. */
+.side { position: relative; display: flex; min-height: 100vh; background: color-mix(in srgb, var(--sky) 9%, #fff); }
+.side :global(.input:focus) { border-color: var(--ground); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ground) 38%, transparent); }
+.side :global(.input[aria-invalid='true']:focus) { border-color: var(--error-text); box-shadow: 0 0 0 3px var(--error-light); }
+.side:focus { outline: none; }
+.form { width: 100%; max-width: 420px; margin: auto; padding: 48px 40px; }
+/* Form-wide messages get the alert icon. */
+.side :global(.form-error) { display: flex; gap: 10px; align-items: flex-start; margin: 0; line-height: 1.45; }
+.side :global(.form-error)::before {
+  content: ''; flex: none; width: 18px; height: 18px; margin-top: 1px; background: currentColor;
+  -webkit-mask: var(--alert-icon) no-repeat center / contain; mask: var(--alert-icon) no-repeat center / contain;
+}
+.screen { --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E"); }
+
+@keyframes rise { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .picture { animation: none; } }
+
+@media (max-width: 860px) {
+  .screen { display: block; min-height: 0; }
+  /* Phones: a band of the picture cropped around its subject, the headline on its ground below, and the form's sheet over that, as in the app. */
+  .scene { position: relative; height: auto; min-height: 0; display: block; }
+  .art { height: clamp(240px, 76vw, 440px); }
+  /* Phones show less of the picture's width, so a cropped picture can drop more of its bottom strip. */
+  .cropBox { --k: var(--keep-phone, var(--keep)); }
+  .copy { padding: 4px 20px 44px; }
+  .title { font-size: 28px; }
+  .line { font-size: 15px; line-height: 21px; margin-top: 6px; }
+  .logo, .scene::before { display: none; }
+  .side { position: relative; z-index: 2; min-height: 0; margin-top: -24px; border-radius: 24px 24px 0 0; }
+  .form { max-width: none; margin: 0; padding: 28px 20px 40px; }
+}
