@@ -39,7 +39,7 @@ Change it in `public/robots.txt`, `public/sitemap.xml` and the `VITE_SITE_URL` v
 
 ## The web app and nudj-rails
 
-Signed in, the site is the web app: Today and Applications now, the other tabs in later releases (until then they show
+Signed in, the site is the web app: Today, Applications and Messages now, the other tabs in later releases (until then they show
 “Coming to the web soon”). It talks to nudj-rails at `VITE_API_URL`, the same `/api/v1` API the phone app uses.
 
 What nudj-rails needs:
@@ -52,11 +52,12 @@ What nudj-rails needs:
   against XSS but needs cookie auth and CSRF protection in nudj-rails; worth doing before the web app grows.
 - **Password reset emails** should link to `https://nudj.app/password/reset?token=…`
   (`reset_password_token` works too) when the reset was asked for on the web.
+- **Drafts** (`POST …/draft`) can take a while: the site waits up to 45 seconds, so keep proxy and server timeouts above that.
 - **Not yet on the web:** Sign in with Apple and Google. Those need the Apple JS and Google Identity Services
   web client IDs, and nudj-rails accepting them. Until then, accounts made with Apple or Google can't log in on the web.
 
 Endpoints used so far: `auth/{login,signup,logout,me,password,password-reset,email}`, `dashboard`, `job-applications`
-(and their `updates`/`events`), `job-imports` (reading a pasted job-post link), `nudges`, `nudge-dismissals`, `weekly_goal`, `search-insights`, `tidy-up`, `interviews/…/prep`.
+(and their `updates`/`events`/`messages`/`draft`), `job-imports` (reading a pasted job-post link), `nudges`, `nudge-dismissals`, `weekly_goal`, `search-insights`, `tidy-up`, `interviews/…/prep`.
 
 ## Before you announce it
 
