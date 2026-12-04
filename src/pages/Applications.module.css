@@ -82,8 +82,7 @@
 .or { font-size: 13px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.7px; }
 .paste { width: 100%; max-width: 440px; display: flex; gap: 8px; }
 .paste .input { flex: 1; min-width: 0; }
-/* A new account: no split, one empty state in the middle. */
-.isEmpty { justify-content: center; }
+/* A new account: no split, just the list column, so the title and card sit where they do with entries. */
 .isEmpty .list { width: min(680px, 100%); border-right: 0; background: none; }
 .isEmpty .head { border-bottom: 0; }
 .isEmpty .listBody { background: none; }
