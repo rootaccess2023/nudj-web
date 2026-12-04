@@ -1,0 +1,61 @@
+.shell { min-height: 100%; display: flex; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; flex: none; width: var(--sidebar);
+  padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;
+  background: var(--surface); border-right: 1px solid var(--border);
+}
+.logo { padding: 0 8px; min-height: 40px; display: flex; align-items: center; text-decoration: none; }
+.items { display: flex; flex-direction: column; gap: 4px; }
+.item {
+  min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 12px;
+  color: var(--text-2); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.item:hover { background: var(--bg); color: var(--text); }
+.active, .active:hover { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+.badge {
+  margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px;
+  background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.add { min-height: 48px; border-radius: 14px; }
+.user { position: relative; display: flex; flex-direction: column; }
+.userLink {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px 22px; border-radius: 12px;
+  color: var(--text); text-decoration: none;
+}
+.userLink:hover { background: var(--bg); }
+.avatar {
+  width: 32px; height: 32px; border-radius: 16px; flex: none; background: var(--check-in-light); color: var(--check-in);
+  font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.userName { min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The plan line sits under the name, inside the user block's area but as its own link. */
+.plan, .pro { position: absolute; left: 50px; bottom: 6px; font-size: 12px; line-height: 16px; }
+.plan { color: var(--text-2); }
+/* 32px tall target, text in the same place. */
+.planLink { text-decoration: none; padding: 8px 8px 8px 0; bottom: -2px; }
+.planLink span { color: var(--primary); font-weight: 600; }
+.planLink:hover span { text-decoration: underline; }
+.pro {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 999px;
+  background: var(--primary-light); color: var(--primary-dark); font-weight: 700;
+}
+.itemLabel { white-space: nowrap; }
+.main { flex: 1; min-width: 0; }
+
+/* Phones and narrow windows: the nav becomes a bottom bar, like the app's tabs. */
+@media (max-width: 860px) {
+  .shell { flex-direction: column; }
+  .sidebar {
+    position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; width: auto; z-index: 20;
+    flex-direction: row; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 0;
+    border-right: 0; border-top: 1px solid var(--border);
+  }
+  .logo, .foot { display: none; }
+  .items { flex: 1; flex-direction: row; justify-content: space-between; gap: 0; }
+  .item { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 4px 2px; font-size: 11px; position: relative; }
+  .active, .active:hover { background: none; }
+  .badge { position: absolute; top: 2px; right: calc(50% - 26px); margin: 0; min-width: 18px; height: 18px; font-size: 11px; }
+  .main { padding-bottom: 72px; }
+}
+.main:focus { outline: none; }

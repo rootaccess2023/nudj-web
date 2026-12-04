@@ -18,5 +18,11 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // `const { dropped: _, ...rest } = x` is how a field is left out.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+      // Feature files keep a component's small hooks and helpers beside it; that only costs a full reload in dev.
+      'react-refresh/only-export-components': 'warn',
+    },
   },
 ])
