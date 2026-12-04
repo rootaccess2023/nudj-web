@@ -1,0 +1,17 @@
+.panel:focus, .panel:focus-visible { outline: none; }
+.dialog { padding: 0; border: 0; background: transparent; border-radius: 24px; overflow: visible; outline: none; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); }
+.dialog::backdrop { background: var(--scrim); }
+.panel { outline: none; background: var(--surface); border-radius: 24px; display: flex; flex-direction: column; max-height: calc(100vh - 64px); box-shadow: 0 20px 60px rgba(22, 32, 28, 0.2); }
+.head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 10px 24px; }
+.title { flex: 1; font-size: 20px; font-weight: 800; }
+.close { width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--fill); color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.close:hover { color: var(--text); }
+.body { padding: 8px 24px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.foot { padding: 14px 24px 20px; border-top: 1px solid var(--hairline); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* Phones: back to a bottom sheet. */
+@media (max-width: 600px) {
+  .dialog { border-radius: 24px 24px 0 0; width: 100vw; max-width: 100vw; margin: auto 0 0; max-height: calc(100vh - 48px); max-height: calc(100dvh - 24px); }
+  .panel { border-radius: 24px 24px 0 0; max-height: calc(100vh - 48px); max-height: calc(100dvh - 24px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+.dialog[data-covered] { visibility: hidden; }
