@@ -4,13 +4,15 @@ import { Shell } from '@/components/Shell'
 import { NotFoundPage } from '@/features/account/NotFoundPage'
 import { OnboardingPage } from '@/features/account/OnboardingPage'
 import { applicationsRoutes } from '@/features/applications/routes'
+import { messagesRoutes } from '@/features/messages/routes'
 import { AddApplication } from '@/pages/AddApplication'
 import { ApplicationsPage } from '@/pages/Applications'
 import { ComingSoonPage } from '@/pages/ComingSoon'
+import { MessagesPage } from '@/pages/Messages'
 import { TodayPage } from '@/pages/Today'
 
 /** Sections of the app not on the web yet: their links land on a page that says so. */
-const COMING_SOON = ['messages/*', 'tools/*', 'interviews/*', 'profile/*', 'upgrade']
+const COMING_SOON = ['tools/*', 'interviews/*', 'profile/*', 'upgrade']
 
 /**
  * The signed-in app, loaded separately so the landing page doesn't download it.
@@ -31,6 +33,8 @@ export default function SignedInApp() {
           <Route path="applications" element={<ApplicationsPage />} />
           <Route path="applications/:slug" element={<ApplicationsPage />} />
           {applicationsRoutes()}
+          <Route path="messages" element={<MessagesPage />} />
+          {messagesRoutes()}
           {COMING_SOON.map((path) => <Route key={path} path={path} element={<ComingSoonPage />} />)}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
