@@ -78,7 +78,7 @@
 .navCta:hover { background: var(--deep); color: #fff; }
 
 /* Hero: the headline with its one pill, a sentence with tool-icon chips, the badges, the phone */
-.hero { position: relative; padding-top: 64px; padding-bottom: 72px; }
+.hero { position: relative; padding-top: 64px; padding-bottom: 72px; overflow-x: clip; /* the glow behind the phone spills past narrow screens */ }
 /* The nudge in flight from the headline's dot to the phone (moved by useHeroSequence). */
 .spark { position: absolute; left: 0; top: 0; z-index: 5; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(242, 193, 78, 0.25), 0 0 18px rgba(242, 193, 78, 0.8); opacity: 0; pointer-events: none; }
 .heroGrid { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
