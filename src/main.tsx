@@ -8,6 +8,9 @@ import { ApiError } from '@/api/client'
 import { AuthProvider } from '@/auth/auth'
 import '@/styles/global.css'
 
+// A tab left open across a deploy asks for chunks that no longer exist: reload to get the new ones.
+window.addEventListener('vite:preloadError', () => window.location.reload())
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
