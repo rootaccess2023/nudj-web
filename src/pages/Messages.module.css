@@ -71,7 +71,7 @@
 
 /* The header keeps its height without its button (the empty state), so nothing below shifts. */
 /* Title at the top, where it is on every tab; the taller Write a message button hangs below it. */
-.head { align-items: flex-start; }
+:global(.page-head).head { align-items: flex-start; } /* doubled up to outrank the global .page-head */
 .desktopOnly { display: none; }
 @media (min-width: 1200px) { .desktopOnly { display: block; } }
 /* Small phones: the text stays clear of the envelope rack. */
