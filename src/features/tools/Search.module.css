@@ -1,0 +1,75 @@
+.part { font-size: 20px; font-weight: 800; }
+.range { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--fill); }
+.rangeOption { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap; }
+.rangeOption:hover { background: rgba(255, 255, 255, 0.6); }
+.rangeOption[aria-checked='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(22, 32, 28, 0.12); }
+.switch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: var(--fill); }
+.segment { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 0; border-radius: 12px; background: none; cursor: pointer; font: inherit; color: var(--text-2); min-width: 0; }
+.segment:hover:not(:disabled) { background: rgba(255, 255, 255, 0.5); }
+.segment:disabled { cursor: default; }
+/* Nothing in it: the zero stays legible, the label and dot step back. */
+.segment:disabled .segmentLabel { color: var(--text-3); }
+.segment:disabled .dot { opacity: 0.45; }
+.segment[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(22, 32, 28, 0.12); }
+.segmentTop { display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 4px; }
+.segmentCount { font-size: 20px; font-weight: 800; color: var(--text); }
+.segmentLabel { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 600px) { .switch { grid-template-columns: 1fr 1fr; } }
+.rightNow { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.rightNow > :only-child { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .rightNow { grid-template-columns: minmax(0, 1fr); }
+}
+.amber { background: var(--warning-soft); color: var(--warning-text); font-size: 12px; padding: 3px 9px; }
+.quiet { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: var(--radius-card); background: #eef3f6; }
+.quietHead { display: flex; align-items: center; gap: 12px; }
+.tiles { display: flex; }
+.tileRing { border: 2px solid #eef3f6; border-radius: 12px; display: flex; }
+.tileRing + .tileRing { margin-left: -10px; }
+.more { width: 36px; height: 36px; align-items: center; justify-content: center; background: var(--surface); font-size: 12px; font-weight: 800; color: var(--text-2); }
+.locked { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--radius-card); background: var(--primary-light); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 4px 10px; border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 600; }
+
+.chart { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--radius-card); border: 1px solid var(--border); background: var(--surface); }
+.funnelRow { display: grid; grid-template-columns: 80px 1fr 32px; align-items: center; gap: 10px; }
+.funnelLabel { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.track { position: relative; height: 14px; border-radius: 4px; background: var(--fill); overflow: hidden; display: block; }
+.grow { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; transform-origin: left; animation: grow 0.55s ease-out; }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .grow { animation: none; } }
+.count { font-weight: 700; text-align: right; }
+.weeks { display: flex; gap: 4px; align-items: flex-end; }
+.week { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; border-radius: 8px; }
+.weekNow { outline: 1.5px dashed var(--border); }
+.weekCount { font-size: 12px; font-weight: 700; color: var(--text-2); }
+.weekBarBox { height: 72px; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #c9d3cf; }
+.weekBar { width: 70%; border-radius: 4px; background: #a8d8c4; }
+.weekDots { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 4px; width: 100%; background: #f4f8f6; border-radius: 0 0 6px 6px; }
+.weekDot { display: inline-block; width: 7px; height: 7px; border-radius: 4px; background: #2e9c74; }
+.weekLabel { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--text-2); }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legendBar { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #a8d8c4; }
+.legendDot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; }
+.lead { margin: 0; font-size: 18px; font-weight: 800; }
+.guidance { margin: 0; font-size: 13px; color: var(--text-2); font-style: italic; }
+.strip { position: relative; margin: 8px 6px 0; min-height: 96px; }
+.quietZone { position: absolute; right: -6px; top: 14px; border-radius: 6px; background: var(--fill); font-size: 12px; font-weight: 700; color: var(--text-2); text-align: right; padding: 2px 6px; }
+.axis { position: absolute; left: 0; right: 0; border-top: 1px solid #d5ddd9; }
+.tickLabel { position: absolute; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.median { position: absolute; top: 8px; border-left: 1px dashed var(--text-2); }
+.median span { position: absolute; left: 4px; top: -6px; font-size: 12px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.stripDot { position: absolute; width: 12px; height: 12px; border-radius: 6px; }
+.source { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.sourceHead { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sourceLine { font-size: 13px; color: var(--text-2); }
+.sourceBar { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; }
+.sourceBarLabel { font-size: 12px; color: var(--text-2); }
+.noneRow { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 960px) {
+  /* One column: the list above already names them, so just the button. */
+  .quiet { padding: 0; background: none; }
+  .quietHead, .quietExplain { display: none; }
+}
