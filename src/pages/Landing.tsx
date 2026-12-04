@@ -42,8 +42,8 @@ import styles from './Landing.module.css';
  * Screens are the real app with invented company names.
  * Google Play is coming soon.
  */
-/** The web app isn't live yet: while false, the Web section and every Log in link stay hidden. */
-const WEB_APP_LIVE = false;
+/** The web app is live: the Web section and the Log in links show. Set to false to hide them again. */
+const WEB_APP_LIVE = true;
 /**
  * What the desktop QR code (qr.svg) encodes. Change both together:
  *   npx qrcode@1.5.4 --type svg --error M --qzone 0 -o src/assets/landing/icons/qr.svg "<url>"  (then set its stroke to #0e2a22)
