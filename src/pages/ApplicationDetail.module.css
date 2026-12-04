@@ -1,0 +1,57 @@
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px; }
+.back { display: none; align-self: flex-start; align-items: center; gap: 6px; min-height: 36px; font-weight: 700; text-decoration: none; }
+.head { display: flex; gap: 16px; align-items: flex-start; }
+.headText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.company { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.4px; }
+.role { margin: 0; color: var(--text-2); font-size: 16px; }
+.meta { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.metaLink { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--primary); font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.stageLink { display: inline-flex; align-items: center; gap: 2px; color: var(--text-2); text-decoration: none; border-radius: 999px; }
+.stageLink:hover { opacity: 0.85; }
+.prompt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-decoration: none; color: inherit; background: #f2f5f4; border-color: transparent; }
+.prompt:hover { background: #ebf0ee; }
+.archived { display: flex; gap: 12px; padding: 16px; border-radius: 18px; background: #f2f5f4; color: var(--text-2); }
+.archivedText { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.logRow { min-height: 52px; display: flex; align-items: center; gap: 10px; margin-top: -8px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: 15px; text-align: left; cursor: text; }
+.logRow:hover { border-color: var(--primary); }
+.logPlus { width: 28px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary-dark); }
+.h2 { font-size: 18px; font-weight: 700; }
+.aboutRow { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--primary-dark); text-align: left; text-decoration: none; font: inherit; cursor: pointer; }
+.aboutRow:first-child { border-top: 0; }
+.aboutRow:hover, .notesLink:hover { background: #f6faf8; }
+.aboutBlock { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--hairline); color: var(--text); text-decoration: none; }
+.aboutBlock:first-child { border-top: 0; }
+.summary { margin: 0; color: var(--text); white-space: pre-line; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notesHead { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+.addLabel { font-weight: 600; color: var(--primary-dark); }
+.avatar { width: 36px; height: 36px; flex: none; border-radius: 18px; background: var(--check-in-light); color: var(--check-in); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.addAvatar { background: var(--primary-light); color: var(--primary-dark); }
+.personLinks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; font-size: 14px; font-weight: 700; }
+.personLinks a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.event { align-items: flex-start; min-height: 0; }
+.eventTitle { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eventDate { font-size: 13px; color: var(--text-2); white-space: nowrap; padding-top: 2px; }
+.more { justify-content: center; gap: 6px; min-height: 48px; color: var(--primary-dark); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 16px 16px 40px; gap: 20px; }
+  .back { display: inline-flex; }
+  .company { font-size: 24px; line-height: 30px; }
+  .personLinks { flex-direction: column; align-items: flex-end; }
+}
+
+/* Header: the stage, Job post and Message sit under the title, beside the logo on wide screens. */
+.head { flex-wrap: wrap; }
+.head > .meta { flex-basis: 100%; margin: -4px 0 0 68px; }
+.stageLink { position: relative; min-height: 36px; gap: 0; color: var(--text-2); }
+.stageLink :global(.pill) { min-height: 36px; padding: 0 32px 0 12px; font-size: 14px; }
+.stageChevron { position: absolute; right: 10px; top: 10px; }
+.stageLink:hover { opacity: 1; }
+.stageLink:hover :global(.pill) { box-shadow: inset 0 0 0 1px currentColor; }
+.chevSpace { width: 18px; flex: none; }
+.personLinks a { gap: 5px; }
+@media (max-width: 600px) {
+  .head > .meta { margin-left: 0; gap: 8px 12px; }
+  .personLinks { flex-direction: row; align-items: center; }
+}
