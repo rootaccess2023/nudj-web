@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Change the domain if the site isn't at nudj.app (also in robots.txt). -->
+<!-- Change the domain if the site isn't at mynudj.com (also in robots.txt). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nudj.app/</loc></url>
-  <url><loc>https://nudj.app/privacy-policy</loc></url>
-  <url><loc>https://nudj.app/terms-of-use</loc></url>
+  <url><loc>https://mynudj.com/</loc></url>
+  <url><loc>https://mynudj.com/privacy-policy</loc></url>
+  <url><loc>https://mynudj.com/terms-of-use</loc></url>
+  <url><loc>https://mynudj.com/support</loc></url>
 </urlset>

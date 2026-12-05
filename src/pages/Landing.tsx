@@ -47,7 +47,7 @@ const WEB_APP_LIVE = true;
 /**
  * What the desktop QR code (qr.svg) encodes. Change both together:
  *   npx qrcode@1.5.4 --type svg --error M --qzone 0 -o src/assets/landing/icons/qr.svg "<url>"  (then set its stroke to #0e2a22)
- * Once Android is out and the site is live, switch to https://nudj.app/get (the redirect in vercel.json).
+ * Once Android is out and the site is live, switch to https://mynudj.com/get (the redirect in vercel.json).
  */
 const DOWNLOAD_URL = APP_STORE_URL;
 
