@@ -1,0 +1,110 @@
+/* Shared by the tools' pages: one width for every tool (976px of content), over the global .page. */
+:global(.page).page { max-width: 1040px; padding-bottom: 96px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.headMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.back { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 14px; font-weight: 600; text-decoration: none; width: fit-content; }
+.back:hover { color: var(--text); }
+
+/* The scene, as a wide card with its words over it: 200px, a scrim behind the words. */
+.hero { position: relative; min-height: 200px; border-radius: 24px; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; color: #fff; padding: 24px 28px 22px; }
+.heroArt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The art stays at full brightness, as on the hub tiles: the shade sits only behind the words (bottom left). */
+.heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 20, 16, 0.75) 0, rgba(10, 20, 16, 0.5) 40%, rgba(10, 20, 16, 0) 72%), linear-gradient(to top, rgba(10, 20, 16, 0.3) 0, rgba(10, 20, 16, 0) 60%); }
+/* Loading and error states: the scene steps back. */
+.hero.heroDim .heroArt { filter: saturate(0.6) brightness(0.7); }
+.hero.heroDim .heroShade { background: rgba(10, 20, 16, 0.55); }
+/* The goal scene's fade leans to its own green, so the middle isn't a grey wash. */
+.hero[data-scene='goal']:not(.heroDim) .heroShade { background: linear-gradient(90deg, rgba(14, 38, 29, 0.78) 0, rgba(14, 38, 29, 0.55) 40%, rgba(14, 38, 29, 0) 72%), linear-gradient(to top, rgba(14, 38, 29, 0.3) 0, rgba(14, 38, 29, 0) 60%); }
+.heroStack { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+.heroStack .heroSide { align-items: flex-start; }
+.heroText { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 600px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.heroSide { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.heroLabel { margin: 0; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.heroHeadline { font-size: 38px; line-height: 44px; font-weight: 800; letter-spacing: -0.5px; }
+.heroLine { margin: 0; font-size: 15px; font-weight: 600; }
+.heroActions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; text-shadow: none; }
+.heroButton { text-shadow: none; min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1.5px solid #fff; background: #fff; color: var(--primary-dark); font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.heroButton:hover { background: #f1f7f4; }
+.heroButton:disabled { opacity: 0.7; cursor: default; }
+.heroButton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* The time-critical action (Join call): filled green. */
+.heroPrimary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.heroPrimary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.heroQuiet { background: rgba(10, 20, 16, 0.25); border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; }
+.heroQuiet:hover { background: rgba(255, 255, 255, 0.14); }
+.heroNote { padding: 4px 10px; border-radius: 999px; background: rgba(10, 20, 16, 0.45); font-size: 14px; font-weight: 700; }
+.heroChip { display: inline-flex; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1f4a3c; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-shadow: none; }
+
+.sectionRight { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 13px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* Rows */
+.appRow { display: flex; align-items: center; gap: 10px; padding: 0 16px 0 0; border-top: 1px solid var(--hairline); }
+.appRow:first-child { border-top: 0; }
+.appRowMain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 0 12px 16px; border: 0; background: none; text-align: left; color: inherit; text-decoration: none; font: inherit; }
+a.appRowMain, button.appRowMain { cursor: pointer; }
+.appRow:has(a.appRowMain:hover), .appRow:has(button.appRowMain:hover) { background: #f6faf8; }
+.rowTitleLine { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rowTitleLine > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowMeta { font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 4px; }
+.faded { opacity: 0.6; }
+.fresh { background: #f1f9f5; box-shadow: inset 3px 0 var(--primary); }
+.struck { text-decoration: line-through; }
+.day { font-size: 14px; font-weight: 700; padding: 12px 16px 2px; }
+.dayToday { color: var(--primary-dark); }
+.dayDate { color: var(--text-2); font-weight: 600; margin-left: 6px; }
+.tag { display: inline-flex; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--fill); color: var(--text-2); white-space: nowrap; }
+.status { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+/* A status that's just waiting: an outline, so it doesn't read as disabled. */
+.statusOutline { background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
+
+.pill { text-decoration: none; min-height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: var(--primary-light); color: var(--primary-dark); font-weight: 700; font-size: 13.5px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.pill:hover { background: #d9f0e6; }
+.pill:disabled { opacity: 0.55; cursor: default; }
+.pillPlain { background: var(--fill); color: var(--text); }
+
+.tickRow { display: flex; align-items: center; gap: 8px; padding-right: 10px; border-top: 1px solid var(--hairline); }
+.tickRow:first-child { border-top: 0; }
+.tickButton { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 10px 6px 10px 16px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.tickButton:disabled { cursor: default; }
+.tick { width: 24px; height: 24px; flex: none; border-radius: 12px; border: 2px solid var(--input-border); background: var(--surface); }
+.tickButton:hover:not(:disabled) .tick { border-color: var(--primary); background: var(--primary-light); }
+.tickButton:disabled .tick { opacity: 0.5; }
+.tickSquare { border-radius: 7px; }
+.tickTitle { font-weight: 600; }
+.tickOn { display: flex; align-items: center; justify-content: center; border-color: var(--primary); background: var(--primary); color: #fff; font-size: 14px; font-weight: 800; }
+.tickButton:hover:not(:disabled) .tickOn { background: var(--primary-dark); border-color: var(--primary-dark); }
+.tickTitleDone { color: var(--text-2); text-decoration: line-through; }
+.tickLeaving { opacity: 0; transition: opacity 0.15s; }
+@media (prefers-reduced-motion: reduce) { .tickLeaving { transition: none; } }
+.dismiss { width: 40px; height: 40px; border-radius: 20px; border: 0; background: none; color: var(--text-3); cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
+.dismiss:hover { background: var(--fill); color: var(--text); }
+
+.footnote { margin: 0; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.body { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
+.notice { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; font-size: 14px; background: var(--fill); }
+.notice_green { background: var(--primary-light); color: var(--primary-dark); }
+.notice_amber { background: var(--warning-soft); color: var(--warning-text); }
+.notice_error { background: var(--error-light); color: var(--error-text); }
+.notice_plain { color: var(--text-2); }
+.showAll { align-self: flex-start; }
+.cardPad { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 720px) {
+  .hero { min-height: 180px; border-radius: 20px; padding: 18px 18px 16px; flex-wrap: wrap; }
+  .heroSide { align-items: flex-start; width: 100%; }
+  .heroActions { justify-content: flex-start; }
+  .heroHeadline { font-size: 30px; line-height: 36px; }
+  /* On a phone the words run the full width: a soft shade sits right behind them, the rest of the scene stays bright. */
+  .heroShade { background: linear-gradient(to top, rgba(10, 20, 16, 0.45) 0, rgba(10, 20, 16, 0) 60%); }
+  .heroText { z-index: 0; }
+  .heroText::before { content: ''; position: absolute; z-index: -1; inset: -16px -18px -14px -18px; border-radius: 24px; background: rgba(10, 20, 16, 0.68); filter: blur(12px); }
+  .hero.heroDim .heroText::before { display: none; }
+  /* The goal scene's sky is light: no patch, but an even green wash rising to just above the words (4.5:1 for the label); the peak stays bright. */
+  .hero[data-scene='goal'] .heroText::before { display: none; }
+  .hero[data-scene='goal']:not(.heroDim) .heroShade { background: linear-gradient(to top, rgba(14, 38, 29, 0.72) 0, rgba(14, 38, 29, 0.64) 58%, rgba(14, 38, 29, 0) 88%); }
+  /* 44px touch target, without moving the title. */
+  .back { min-height: 44px; margin: -12px 0 -8px; }
+}

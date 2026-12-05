@@ -120,6 +120,7 @@ function LegalPage({ title, intro, summary, sections, other }: {
       <footer className={styles.foot}>
         <div className={styles.footInner}>
           <span>© 2026 Nudj</span>
+          <Link to="/support">Support</Link>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/terms-of-use">Terms of Use</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>

@@ -1,0 +1,114 @@
+.split { display: flex; height: 100vh; }
+.list { width: 440px; flex: none; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border); }
+.head { padding: 28px 24px 14px; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid var(--hairline); }
+.listBody { flex: 1; overflow-y: auto; padding: 16px 24px 40px; display: flex; flex-direction: column; gap: 20px; background: var(--bg); }
+.listBody > * { flex-shrink: 0; }
+/* Every tab stays in view: they wrap to a second line rather than scroll out of sight. */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 2px; }
+.tab { min-height: 34px; padding: 0 9px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.tab:hover { background: var(--bg); }
+.tab[aria-selected='true'] { background: var(--text); color: #fff; }
+.count { font-size: 12px; color: var(--text-2); }
+.tab[aria-selected='true'] .count { color: rgba(255, 255, 255, 0.85); }
+.tab { gap: 4px; flex: none; }
+.search { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--fill); color: var(--text-2); }
+.search input { flex: 1; border: 0; background: none; font: inherit; color: var(--text); outline: none; min-width: 0; }
+.search input::placeholder { color: var(--text-2); opacity: 1; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.clear { width: 28px; height: 28px; flex: none; margin-right: -6px; border: 0; border-radius: 14px; background: none; color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.clear:hover { background: var(--fill); color: var(--text); }
+.searchEmpty { padding: 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.searchEmpty p { margin: 0; font-size: 15px; color: var(--text); }
+.search:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+/* Beats the global .row background, so the open application shows in the list. */
+.rowWrap > a.selected, .rowWrap > a.selected:hover, a.selectedRow, a.selectedRow:hover { background: var(--primary-light); box-shadow: inset 3px 0 0 var(--primary); }
+.pane { flex: 1; min-width: 0; overflow-y: auto; }
+.upNext { max-width: 680px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 24px; }
+.upNextTitle { font-size: 24px; line-height: 30px; font-weight: 800; margin-bottom: 4px; }
+@media (min-width: 861px) { .headAdd { display: none !important; } }
+
+/* Rows */
+.rowWrap { position: relative; border-top: 1px solid var(--hairline); }
+.rowWrap:first-child { border-top: 0; }
+.rowWrap > a { border-top: 0; align-items: flex-start; }
+.titleLine { display: flex; align-items: baseline; gap: 8px; }
+.titleLine .row-title, .titleLine > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.right { flex: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.overdue { padding: 1px 8px; border-radius: 999px; background: var(--error-light); color: var(--error-text); }
+.today { color: var(--primary); }
+.later { color: var(--text-2); font-weight: 600; }
+.stepLine { margin-top: 3px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); min-width: 0; }
+.stepLine > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowActions { position: absolute; right: 12px; top: 8px; display: none; gap: 6px; }
+.rowActions button { width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.rowActions button:hover { border-color: var(--primary); color: var(--primary); }
+.rowActions .rowArchive:hover { border-color: var(--error-text); color: var(--error-text); }
+@media (hover: hover) {
+  .rowWrap:hover .rowActions, .rowWrap:focus-within .rowActions { display: flex; }
+  /* The buttons sit on the title line, right of the date: the step below keeps its full width. */
+  .rowWrap:hover .titleLine, .rowWrap:focus-within .titleLine { padding-right: 70px; }
+}
+.ghost { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--fill); color: var(--text-2); display: flex; align-items: center; justify-content: center; }
+.decide { font-weight: 700; color: var(--primary-dark); white-space: nowrap; font-size: 14px; }
+.footer { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--primary); font-weight: 700; font-size: 14px; cursor: pointer; }
+.footer:hover { background: #f6faf8; }
+
+/* Urgent line: a card like the groups, with a left rule (red when something's overdue). Usage meter: a tinted box. */
+.urgent { box-shadow: inset 4px 0 0 var(--primary); }
+.urgentOverdue { box-shadow: inset 4px 0 0 var(--error-text); }
+.urgentList { border-top: 1px solid var(--hairline); }
+.meter { border-radius: 16px; overflow: hidden; }
+.meter { background: var(--primary-light); }
+.meterFull { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.meterFull .urgentLine strong { color: var(--error-text); }
+.urgentLine { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.redDot { width: 8px; height: 8px; border-radius: 4px; background: var(--error-text); flex: none; }
+.overdueText { color: var(--error-text); }
+.todayText { color: var(--primary-dark); font-weight: 700; }
+.meterList { margin: 0 6px 6px; border-radius: 12px; }
+.proTile { width: 24px; height: 24px; flex: none; border-radius: 7px; background: var(--pro); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.meterSummary { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.meterTrack { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.meterTrack div { height: 100%; background: var(--primary); }
+.meterFull .meterTrack div { background: var(--error-text); }
+
+.closedIcon { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--fill); color: var(--text-2); display: flex; align-items: center; justify-content: center; }
+.addTile { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+.empty { display: flex; flex-direction: column; }
+.emptyText { padding: 28px 18px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.emptyText strong { font-size: 18px; }
+.emptyArt { width: 56px; height: 56px; margin-bottom: 8px; border-radius: 18px; background: var(--fill); color: var(--text-2); display: flex; align-items: center; justify-content: center; }
+.emptyActions { padding: 12px 18px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.or { font-size: 13px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.7px; }
+.paste { width: 100%; max-width: 440px; display: flex; gap: 8px; }
+.paste .input { flex: 1; min-width: 0; }
+/* A new account: no split, just the list column, so the title and card sit where they do with entries. */
+.isEmpty .list { width: min(680px, 100%); border-right: 0; background: none; }
+.isEmpty .head { border-bottom: 0; }
+.isEmpty .listBody { background: none; }
+.isEmpty .pane { display: none; }
+.empty .row { border-top: 1px solid var(--hairline); }
+
+@media (max-width: 1100px) { .list { width: 380px; } }
+/* Narrow: the list, or the open application, full width. */
+@media (max-width: 860px) {
+  .split { height: auto; min-height: 100%; }
+  .list { width: 100%; border-right: 0; }
+  .listBody { overflow: visible; padding: 16px 16px 40px; }
+  .head { padding: 20px 16px 12px; }
+  .pane { display: none; }
+  .hasOpen .list { display: none; }
+  .hasOpen .pane { display: block; }
+}
+.paste :global(.btn) { flex: none; white-space: nowrap; }
+
+/* A new account: what Nudj does once there's something here. */
+.helps { list-style: none; margin: 0; padding: 18px; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.helps li { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.helps li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.helpIcon { width: 36px; height: 36px; border-radius: 11px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+@media (max-width: 600px) {
+  .helps { grid-template-columns: 1fr; }
+  .helps li { flex-direction: row; align-items: flex-start; gap: 12px; }
+  .helpIcon { flex: none; }
+}

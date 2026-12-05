@@ -34,7 +34,7 @@ import stepTicked from '@/assets/landing/step-ticked.webp';
 import todayShot from '@/assets/landing/today.webp';
 import webTodayShot from '@/assets/landing/web-today.webp';
 import { Mark } from '@/components/Mark';
-import { CONTACT_EMAIL } from '@/site';
+import { APP_STORE_URL, CONTACT_EMAIL } from '@/site';
 import styles from './Landing.module.css';
 
 /*
@@ -42,10 +42,8 @@ import styles from './Landing.module.css';
  * Screens are the real app with invented company names.
  * Google Play is coming soon.
  */
-/** No country in the path, so Apple sends each visitor to their own storefront. */
-const APP_STORE_URL = 'https://apps.apple.com/app/id6825964182';
-/** The web app isn't live yet: while false, the Web section and every Log in link stay hidden. */
-const WEB_APP_LIVE = false;
+/** The web app is live: the Web section and the Log in links show. Set to false to hide them again. */
+const WEB_APP_LIVE = true;
 /**
  * What the desktop QR code (qr.svg) encodes. Change both together:
  *   npx qrcode@1.5.4 --type svg --error M --qzone 0 -o src/assets/landing/icons/qr.svg "<url>"  (then set its stroke to #0e2a22)
@@ -659,7 +657,8 @@ export function LandingPage() {
             <div>
               <p>Help</p>
               <a href="#faq">FAQ</a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>Help and support</a>
+              <Link to="/support">Help and support</Link>
+              <a href={`mailto:${CONTACT_EMAIL}`}>Contact us</a>
             </div>
             <div>
               <p>Legal</p>

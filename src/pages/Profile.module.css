@@ -1,0 +1,49 @@
+/* A settings page: one comfortable column; on wide screens Support, Sign out and Delete sit beside it. */
+/* Doubled up to outrank the global .page, which loads later. Content is 680px wide. */
+:global(.page).page { max-width: 744px; gap: 24px; }
+.main, .aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+@media (min-width: 1280px) {
+  :global(.page).page { max-width: 1064px; display: grid; grid-template-columns: minmax(0, 680px) 288px; column-gap: 32px; align-content: start; align-items: start; }
+  .page > :first-child { grid-column: 1 / -1; }
+  /* Lines up with the text of the card rows above. */
+  .aside .delete { align-self: flex-start; padding: 0 16px; }
+}
+
+.status { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--hairline); }
+.statusTitle { font-size: 15px; font-weight: 600; }
+.statusHelp { margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }
+.segments { display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: var(--fill); }
+.segment {
+  flex: 1; min-height: 40px; padding: 4px 6px; border: 0; border-radius: 9px; background: none; cursor: pointer;
+  font-size: 13.5px; font-weight: 600; color: var(--text-2);
+}
+.segment:hover { color: var(--text); }
+.segments[aria-busy='true'] { opacity: 0.6; pointer-events: none; }
+.segment[aria-checked='true'] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 3px rgba(22, 32, 28, 0.14); }
+
+.planRow { min-height: 64px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+.proTile {
+  width: 24px; height: 24px; flex: none; border-radius: 7px; background: var(--pro); color: #f6d365;
+  display: flex; align-items: center; justify-content: center;
+}
+.planText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.planHead { display: flex; align-items: center; gap: 8px; }
+.planTitles { flex: 1; display: flex; flex-direction: column; }
+.planTitle { font-weight: 700; }
+.planStatus { font-size: 13.5px; font-weight: 700; color: var(--text-2); }
+.planStatus[data-tone='warning'] { color: var(--warning-text); }
+.planStatus[data-tone='primary'] { color: var(--primary-dark); }
+.track { height: 4px; border-radius: 999px; overflow: hidden; background: var(--primary-light); }
+.track[data-full] { background: var(--warning-soft); }
+.fill { height: 100%; border-radius: 999px; background: var(--primary); }
+.track[data-full] .fill { background: #d98a00; }
+
+.initials {
+  width: 26px; height: 26px; border-radius: 13px; border: 1.5px solid currentColor;
+  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;
+}
+.todo { color: var(--primary); font-weight: 600; }
+
+.delete { align-self: center; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; color: var(--error-text); font-weight: 600; text-decoration: none; }
+.delete:hover { text-decoration: underline; }
+@media (max-width: 420px) { .segment { font-size: 13px; padding: 4px 2px; white-space: nowrap; } }

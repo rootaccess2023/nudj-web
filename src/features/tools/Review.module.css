@@ -1,0 +1,20 @@
+.card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; border: 1px solid var(--border); animation: rise 0.3s ease-out; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.7px; color: var(--text-2); }
+.who { display: flex; align-items: center; gap: 12px; }
+.company { font-size: 18px; font-weight: 800; }
+.meta { margin: 0; font-size: 14px; color: var(--text-2); }
+.tip { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--primary-light); color: var(--primary-dark); font-size: 14px; line-height: 20px; }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+.body { display: flex; flex-direction: column; gap: 10px; }
+/* One height for every card, so the choices below don't move between cards. */
+.card { min-height: 252px; }
+/* Anchored to the top on a wide screen: a taller card grows down, the dialog doesn't re-centre. */
+@media (min-width: 601px) { :global(dialog):has(.card) { margin-top: 10vh; margin-bottom: auto; } }
+.confirm { margin: 0; font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+/* Nothing done yet: no empty band. */
+.confirm { text-align: center; }
+.confirm:empty { margin-top: -10px; }
+/* Phones (a bottom sheet): room for four choices and the line under them, so the sheet keeps one height. */
+@media (max-width: 600px) { .actions { min-height: 254px; } .body { min-height: 560px; } }

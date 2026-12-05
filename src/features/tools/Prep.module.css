@@ -1,0 +1,85 @@
+/* Interview prep. */
+.loading { display: flex; flex-direction: column; gap: 12px; }
+.errorBox { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px 0; }
+.errorTitle { font-size: 20px; font-weight: 800; }
+.heroStatus { margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(10, 20, 16, 0.45); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+.heroMint { color: #c8f5e0; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.reuseCard, .dayCard { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius-card); background: var(--primary-light); }
+.dayCard { background: var(--fill); }
+.dayIcon { width: 32px; height: 32px; flex: none; border-radius: 10px; background: var(--surface); color: var(--primary-dark); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.question { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.story { margin: 0; font-size: 17px; line-height: 24px; }
+
+.headRight { display: inline-flex; align-items: center; gap: 12px; }
+.editRow { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 16px; border-top: 1px solid var(--hairline); }
+.editRow:first-child { border-top: 0; }
+.editText { flex: 1; min-width: 0; font-weight: 600; }
+.iconButton { width: 40px; height: 40px; flex: none; border: 0; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.iconButton:hover:not(:disabled) { background: #e3ebe7; }
+/* The first item's ↑ and the last one's ↓: hidden, keeping their place. */
+.iconButton:disabled { visibility: hidden; }
+/* Remove: neutral like the arrows, red only on hover or focus. */
+.remove:hover:not(:disabled), .remove:focus-visible { background: var(--error-light); color: var(--error-text); }
+.postLink { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; margin: -8px 0 12px 54px; border-radius: 16px; background: var(--primary-light); font-size: 13.5px; font-weight: 700; color: var(--primary-dark); text-decoration: none; }
+.postLink:hover { background: #d9f0e6; }
+.allDone { margin: 0; padding: 14px 16px; color: var(--text-2); }
+.add { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.add:first-child { border-top: 0; }
+.add:hover { background: #f6faf8; }
+.add span { font-size: 20px; width: 24px; text-align: center; }
+.addForm { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--hairline); }
+.addRow { display: flex; gap: 8px; }
+.addLabel { font-size: 13px; font-weight: 700; color: var(--text-2); }
+@media (max-width: 480px) { .addRow { flex-wrap: wrap; } .addRow .input { flex: 1 1 100%; } }
+.addRow .btn { flex: none; }
+/* Near-duplicate: amber, so it's seen while typing. */
+.hint { margin: 0; padding: 6px 10px; border-radius: 10px; background: #fff7e6; font-size: 13px; font-weight: 600; color: #8a5a00; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Edit / Finish editing: a small pill (44px to touch on phones). */
+.headRight .editLink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 16px; background: var(--fill); text-decoration: none; }
+.headRight .editLink:hover { background: #e3ebe7; }
+.readyButton { align-self: flex-start; }
+.fade { animation: fadeOut 0.4s ease-in 2s forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fade { animation-duration: 0.01s; } }
+.doneToggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 700; color: var(--text-2); cursor: pointer; }
+.doneList { display: flex; flex-direction: column; }
+.doneRow { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 6px 16px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
+.doneRow:hover:not(:disabled) { background: var(--fill); }
+.doneRow:disabled { cursor: default; }
+.doneBox { width: 24px; height: 24px; flex: none; border-radius: 7px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.doneText { color: var(--text-2); text-decoration: line-through; }
+.readyLine { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
+.readyTick { width: 22px; height: 22px; flex: none; border-radius: 11px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+.note { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.noteFocused { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.noteHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.noteTitle { font-weight: 700; font-size: 15px; }
+.status { font-size: 12.5px; color: var(--text-2); }
+.failed { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--error-text); cursor: pointer; }
+.textarea { width: 100%; min-height: 24px; resize: none; overflow: hidden; border: 0; outline: none !important; box-shadow: none !important; padding: 0; background: none; font: inherit; font-size: 15px; line-height: 22px; color: var(--text); }
+.textarea::placeholder { color: var(--text-3); }
+.readText { margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 22px; }
+.empty { margin: 0; color: var(--text-3); }
+.locked { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; border-radius: var(--radius-card); background: linear-gradient(160deg, #fff7e8, #fdf1f6); border: 1px solid #f3e1c4; }
+.proTile { padding: 3px 8px; border-radius: 7px; background: linear-gradient(135deg, #f2b84b, #e07a3f); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+
+.statusPill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--fill); color: var(--text-2); }
+.statusReady { background: var(--primary-light); color: var(--primary-dark); }
+.fromRow { display: flex; flex-direction: column; gap: 2px; }
+.fromLabel { font-size: 13px; font-weight: 700; }
+.jobPost { align-self: flex-start; font-weight: 700; color: var(--primary); text-decoration: none; }
+.jobPost:hover { text-decoration: underline; }
+
+/* Touch: 44px targets for editing the list. */
+@media (max-width: 600px) {
+  .iconButton { width: 44px; height: 44px; }
+  .headRight .editLink { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; justify-content: center; }
+}
+.single { display: flex; flex-direction: column; gap: 28px; max-width: 680px; }
+@media (max-width: 600px) { .jobPost { display: inline-flex; align-items: center; min-height: 44px; } }

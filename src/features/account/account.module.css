@@ -1,0 +1,148 @@
+/* Account pages and dialogs: settings rows, switches, the goal picker, delete account, not found. */
+:global(.page).narrow { max-width: 680px; gap: 24px; }
+.intro { margin: 0; color: var(--text-2); }
+.form { display: flex; flex-direction: column; gap: 16px; }
+.back {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-bottom: -12px; padding: 0;
+  border: 0; background: none; font: inherit; font-weight: 700; color: var(--primary); text-decoration: none; cursor: pointer;
+}
+.back:hover { text-decoration: underline; }
+
+.rowIcon { width: 24px; flex: none; display: flex; justify-content: center; color: #3f5a4f; }
+.emphasis { color: var(--primary); font-weight: 700; }
+:global(.row):disabled { opacity: 0.6; cursor: default; }
+
+.switch {
+  appearance: none; flex: none; width: 46px; height: 28px; margin: 0; border-radius: 14px; background: var(--input-border); position: relative; cursor: pointer;
+  transition: background 0.15s;
+}
+.switch::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff;
+  box-shadow: 0 1px 3px rgba(22, 32, 28, 0.25); transition: transform 0.15s;
+}
+.switch:checked { background: var(--primary); }
+.switch:checked::after { transform: translateX(18px); }
+.switch:disabled { cursor: default; }
+.dimmed .switch:disabled, .dimmed .round:disabled { opacity: 1; }
+/* Paused: switches read as off (grey, knob left); their saved state stays in the checkbox for when the search resumes. */
+.dimmed .switch:disabled:checked { background: var(--input-border); }
+.dimmed .switch:disabled:checked::after { transform: none; }
+.toggleRow { min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-top: 1px solid var(--hairline); }
+.toggleRow:first-child { border-top: 0; }
+
+.note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--check-in-light); color: var(--text); font-size: 14px; }
+.note svg { color: var(--check-in); flex: none; }
+.noteWarning { background: var(--warning-soft); }
+.noteWarning svg { color: var(--warning-text); }
+.noteBody { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pending { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: var(--primary-light); }
+.pending p { margin: 0; font-size: 14px; }
+.pendingActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pendingActions .linkButton { align-self: center; min-height: 44px; }
+.forgot { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--fill); }
+.forgot p { margin: 0; font-size: 14px; }
+.lead { margin: 0; }
+div.lead { display: flex; flex-direction: column; gap: 6px; }
+.lead p { margin: 0; }
+.list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.fieldLabel { font-size: 14px; font-weight: 600; }
+.saved { flex: none; min-height: 20px; text-transform: none; letter-spacing: 0; display: inline-flex; align-items: center; gap: 4px; color: var(--primary-dark); font-size: 13.5px; font-weight: 700; }
+.small { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.linkButton { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--primary); font-weight: 600; font-size: 14px; cursor: pointer; }
+.linkButton:disabled, .linkButton[aria-disabled='true'] { color: var(--text-2); cursor: default; }
+.keepPending { min-height: 44px; }
+/* Phones: Cancel this change on its own row, the two links side by side under it. */
+@media (max-width: 479px) {
+  .emailActions { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 4px 16px; }
+  .emailActions > :first-child { grid-column: 1 / -1; }
+}
+
+/* Hour stepper and weekly goal stepper */
+.hourRow { min-height: 64px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hour { display: flex; align-items: center; gap: 12px; }
+.hour output { min-width: 84px; text-align: center; font-size: 16px; font-weight: 700; }
+.round {
+  width: 36px; height: 36px; border-radius: 18px; border: 0; background: var(--primary-light); color: var(--primary-dark);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.round:disabled { opacity: 0.5; cursor: default; }
+.stepper, .stepperLarge { display: flex; align-items: center; }
+.stepper { gap: 4px; padding: 3px; border-radius: 999px; background: var(--fill); }
+.stepper button {
+  width: 32px; height: 32px; border-radius: 16px; border: 0; background: var(--surface); color: var(--primary);
+  box-shadow: 0 1px 2px rgba(22, 32, 28, 0.15); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.stepper input { width: 52px; border: 0; background: none; text-align: center; font: inherit; font-size: 24px; font-weight: 800; color: var(--primary-dark); }
+.stepperLarge { justify-content: center; gap: 20px; }
+.stepperLarge button {
+  width: 52px; height: 52px; border-radius: 26px; border: 1px solid var(--input-border); background: var(--surface); color: var(--primary-dark);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.stepperLarge input {
+  width: 104px; border: 0; border-bottom: 1.5px solid var(--input-border); background: none; text-align: center;
+  font: inherit; font-size: 48px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums;
+}
+.stepper button:disabled, .stepperLarge button:disabled { opacity: 0.4; cursor: default; }
+.stepper input:focus, .stepperLarge input:focus { outline: none; border-color: var(--primary); }
+
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.preset {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 18px;
+  border: 1.5px solid var(--input-border); background: var(--surface); cursor: pointer; font: inherit; color: var(--text);
+}
+.preset:hover:not(:disabled) { border-color: var(--primary); }
+.preset:disabled { cursor: default; }
+.preset strong { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.preset span { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.preset[aria-checked='true'] { border: 2px solid var(--primary); background: var(--primary-light); }
+.preset[aria-checked='true'] strong { color: var(--primary-dark); }
+.otherCard { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 18px; border: 1px solid var(--border); }
+.otherCard span { flex: 1; min-width: 120px; font-size: 16px; font-weight: 600; }
+.quiet { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 10px; background: none; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+.quiet:hover { background: var(--fill); }
+.quiet[data-primary] { color: var(--primary); }
+.goalActions { display: flex; justify-content: space-between; gap: 8px; margin: -4px -12px 0; }
+.goalActions .quiet:only-child:not([data-primary]) { margin-left: auto; }
+.intro:focus { outline: none; }
+.introRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pausedBanner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px;
+  border-radius: 14px; background: var(--warning-soft); color: var(--warning-text); font-size: 14px;
+}
+.pausedBanner strong { color: var(--text); }
+.dimmed { opacity: 0.45; }
+.resumeOn { color: var(--text); font-weight: 600; }
+
+/* Delete account */
+.danger { background: var(--error-text); color: #fff; }
+.danger:hover { background: #8f1c13; }
+.danger:disabled { opacity: 0.6; cursor: default; }
+.deleteCard { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.deleteCard p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.warning { padding: 12px 14px; border-radius: 12px; background: var(--warning-soft); color: var(--warning-text); }
+.warning a { color: inherit; font-weight: 700; text-decoration: underline; }
+div.warning { display: flex; flex-direction: column; gap: 8px; }
+.export { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; font-size: 14px; color: var(--text-2); }
+.export span { flex: 1 1 240px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--input-border); background: var(--surface);
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer;
+}
+.chips button[aria-checked='true'] { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+.textarea { min-height: 90px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
+
+/* Not found, and the goodbye after deleting an account */
+:global(.page).notFound, .goodbye {
+  min-height: 100vh; align-items: center; justify-content: center; text-align: center; gap: 16px; padding-bottom: 10vh;
+}
+.notFound p, .goodbye p { margin: 0; color: var(--text-2); max-width: 440px; text-wrap: balance; }
+.notFound .actions, .goodbye .actions { justify-content: center; margin-top: 8px; }
+.emptyArt {
+  width: 88px; height: 88px; border-radius: 44px; background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.goodbye { min-height: 100vh; display: flex; flex-direction: column; padding: 24px 16px 10vh; background: var(--bg); }
+.goodbye h1 { font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px; text-wrap: balance; }
+@media (max-width: 860px) { :global(.page).notFound { min-height: calc(100vh - 72px); } }

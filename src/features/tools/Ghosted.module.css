@@ -1,0 +1,51 @@
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.cameBack { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radius-card); background: var(--primary-light); color: var(--text); text-decoration: none; }
+.cameBack:hover { background: #dff2ea; }
+.flower { width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; }
+.liveLabel { font-size: 14px; font-weight: 700; }
+.scale { position: relative; display: block; height: 44px; margin: 0 10px; }
+.track { position: absolute; left: 0; right: 0; top: 8px; height: 12px; border-radius: 6px; background: var(--fill); overflow: hidden; }
+.band { position: absolute; top: 0; bottom: 0; background: #b9decd; }
+.marker { position: absolute; top: 2px; width: 24px; height: 24px; margin-left: -12px; border-radius: 12px; background: var(--primary); border: 3px solid var(--surface); box-shadow: 0 1px 3px rgba(22, 32, 28, 0.3); display: flex; align-items: center; justify-content: center; }
+.markerCount { color: #fff; font-size: 10px; font-weight: 800; }
+.tickMark { position: absolute; top: 24px; transform: translateX(-50%); padding-top: 4px; font-size: 12px; font-weight: 700; color: var(--text-2); border-left: 0; }
+.tickMark::before { content: ''; position: absolute; left: 50%; top: -6px; height: 6px; border-left: 1.5px solid var(--text-2); }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.legendBand { width: 18px; height: 8px; border-radius: 4px; background: #b9decd; }
+.legendDot { width: 10px; height: 10px; border-radius: 5px; background: var(--primary); margin-left: 10px; }
+.reviewCard { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; border-radius: var(--radius-card); background: #eef3f6; }
+.reviewTitle { font-size: 18px; font-weight: 800; }
+.ghostTile { width: 40px; height: 40px; flex: none; border-radius: 12px; background: #eef3f6; color: #5b6f7d; display: flex; align-items: center; justify-content: center; }
+.calm { margin: 0; display: flex; gap: 8px; color: var(--text-2); font-size: 14px; }
+.share { display: flex; align-items: center; gap: 14px; padding: 14px 16px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.share:hover { background: #f6faf8; }
+.periods { display: flex; gap: 6px; }
+.period { min-height: 40px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; cursor: pointer; }
+.period[aria-checked='true'] { background: var(--text); border-color: var(--text); color: #fff; }
+.shareCard { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, #0e252e, #163541 55%, #2b4a63); }
+.sharePeriod { font-size: 13px; font-weight: 700; opacity: 0.8; }
+.shareHeadline { font-size: 26px; line-height: 32px; font-weight: 800; }
+.shareSub { font-size: 16px; font-weight: 600; color: #9fe8c9; }
+.shareNames { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.shareNames span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 13px; }
+.shareHidden { margin-top: 6px; font-size: 14px; font-weight: 600; opacity: 0.85; }
+.shareActions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; width: 100%; }
+.copy { min-width: 120px; }
+.shareBrand { margin-top: 12px; font-size: 12px; font-weight: 700; opacity: 0.7; }
+/* Show company names: the app's switch, on a 44px row. */
+.toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.toggle input { appearance: none; position: relative; flex: none; width: 48px; height: 28px; margin: 0; border-radius: 14px; border: 1.5px solid var(--input-border); background: var(--fill); cursor: pointer; transition: background 0.15s; }
+.toggle input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(22, 32, 28, 0.3); transition: transform 0.15s; }
+.toggle input:checked { background: var(--primary); border-color: var(--primary); }
+.toggle input:checked::before { transform: translateX(20px); }
+.toggle input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .toggle input, .toggle input::before { transition: none; } }
+
+/* No ghosts: the scene from below the ghosts (the flowers and the ground), so the art matches the words.
+   Shifted up by 500px of the 1680px-wide drawing; on a phone, zoomed in on the greenhouse. */
+img.ghostsAway { height: auto; bottom: auto; margin-top: -29.8%; }
+@media (max-width: 720px) { img.ghostsAway { width: 170%; left: auto; right: 0; margin-top: -50.6%; } }
+/* Gone quiet: the same tile as a ghost, the glyph a step lighter (still 3:1 on its tile). */
+.quietIcon { opacity: 0.8; }
+/* The share dialog keeps its top edge when the names show (it grows down, no re-centring). */
+@media (min-width: 601px) { :global(dialog):has(.shareCard) { margin-top: 10vh; margin-bottom: auto; } }

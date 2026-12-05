@@ -1,0 +1,49 @@
+.heading { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+/* Phones only: on wider screens the logo sits in the scene's corner (AuthScene). */
+.logo { display: none; }
+@media (max-width: 860px) {
+  .logo { display: flex; align-self: flex-start; margin: 0 0 14px -6px; padding: 0 6px; border-radius: 8px; text-decoration: none; }
+}
+.title:focus { outline: none; }
+.title { margin: 18px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.4px; }
+.sub { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+
+/* A password field: the label, with an optional link (Forgot password?) at the end of its row, though it comes after the field in Tab order. */
+/* (With .field, to beat its global flex.) */
+.passwordField:global(.field) { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; column-gap: 8px; align-items: baseline; }
+.passwordField > * { grid-column: 1 / -1; }
+.passwordField > label { grid-column: 1; grid-row: 1; }
+.passwordField > .accessory { grid-column: 2; grid-row: 1; }
+.accessory a { font-size: 14px; font-weight: 700; text-decoration: none; }
+.accessory a:hover { text-decoration: underline; }
+.password { position: relative; }
+.password :global(.input) { padding-right: 68px; }
+.show { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--primary); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.show:hover { background: var(--primary-light); }
+
+.switch { margin: 24px 0 0; text-align: center; color: var(--text-2); font-size: 15px; }
+.switch a { font-weight: 700; text-decoration: none; }
+.switch a:hover { text-decoration: underline; }
+.fields { display: flex; flex-direction: column; gap: 16px; }
+.fields > :global(.btn-primary) { min-height: 48px; margin-top: 4px; }
+.hint { text-wrap: pretty; display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-2); font-size: 13.5px; }
+.hint[data-done] { color: var(--primary); }
+.sent { padding: 16px 18px; border-radius: 14px; background: var(--primary-light); color: var(--text); font-size: 15px; line-height: 1.5; }
+/* An inline action under a field error ("Log in instead →"). */
+.errorAction { display: inline-block; margin-top: 2px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.errorAction:hover { text-decoration: underline; }
+/* A dead link: a small icon above the heading. */
+.linkIcon { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 22px; margin-bottom: -10px; border-radius: 14px; background: var(--error-light); color: var(--error-text); }
+.resent { margin: 0; color: var(--text-2); font-size: 14px; }
+/* A link-styled button inside a sentence ("Use a different email"). */
+.inlineButton { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.inlineButton:hover { text-decoration-thickness: 2px; }
+@media (max-width: 860px) {
+  .show { min-height: 44px; }
+}
+/* Waiting (sending, or a cooldown): full-strength text on a paler fill, so a countdown stays easy to read. */
+.fields > :global(.btn[aria-disabled='true']) { cursor: default; }
+.fields > :global(.btn-primary[aria-disabled='true']),
+.fields > :global(.btn-secondary[aria-disabled='true']) { opacity: 1; background: #cfe6dc; border-color: #cfe6dc; color: #0f5a43; }
+.consent > span { text-wrap: balance; }
+.nowrap { white-space: nowrap; }

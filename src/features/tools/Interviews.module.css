@@ -1,0 +1,14 @@
+/* Add interview, step two: the chosen application, the type choices. */
+.picked { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--fill); }
+.fieldLabel { font-size: 14px; font-weight: 600; }
+.optional { font-weight: 500; color: var(--text-2); }
+.formats { display: flex; flex-wrap: wrap; gap: 8px; }
+.format { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid var(--input-border); background: var(--surface); font: inherit; font-weight: 600; cursor: pointer; }
+.format:hover:not(:disabled) { border-color: var(--primary); }
+.format[aria-checked='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.format:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Wide hero: the room sits at the right, a little smaller, so the whole clock shows above the status chip. */
+@media (min-width: 721px) {
+  img.heroArt { left: auto; right: 0; width: 70%; mask-image: linear-gradient(90deg, transparent 0, #000 30%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+}
