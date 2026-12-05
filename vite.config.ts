@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 // The public address, used in index.html's link-preview tags. Override with VITE_SITE_URL (.env or the host's settings).
-process.env.VITE_SITE_URL ??= 'https://nudj.app'
+process.env.VITE_SITE_URL ??= 'https://mynudj.com'
 
 export default defineConfig({
   plugins: [react()],

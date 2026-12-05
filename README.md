@@ -18,7 +18,7 @@ Never commit keys, `.env` files or database dumps; `.gitignore` blocks the usual
 
 ## Settings
 
-- `VITE_SITE_URL`: the public address, for link previews. Defaults to `https://nudj.app`; see `.env.example`.
+- `VITE_SITE_URL`: the public address, for link previews. Defaults to `https://mynudj.com`; see `.env.example`.
 - `src/site.ts`: the contact email and the legal pages' "Last updated" date.
 - `src/pages/Landing.tsx`: `APP_STORE_URL`, `DOWNLOAD_URL` (the QR code) and `WEB_APP_LIVE`.
 - `public/robots.txt` and `public/sitemap.xml` name the domain too.

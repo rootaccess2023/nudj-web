@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nudj.app/sitemap.xml
+Sitemap: https://mynudj.com/sitemap.xml
