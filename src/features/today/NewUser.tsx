@@ -1,9 +1,9 @@
 import { useLocation } from 'react-router';
 
 import { useAuth } from '@/auth/auth';
-import { StartHereFocusCard } from './Focus';
+import { StartHereFocusCard } from './FocusCards';
 import { FinishSetupCard } from './GetStarted';
-import { PlanHeading } from './Plan';
+import { PlanHeading } from './PlanParts';
 import { NavRow, TaskCard } from './Rows';
 import { HowItWorksCard, ThisWeekCard } from './WeekCards';
 import styles from './today.module.css';

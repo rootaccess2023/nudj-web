@@ -29,12 +29,12 @@ import {
   type DebriefAnswer,
   type TodayItem,
 } from '@/features/today/focus';
-import { DebriefFocusCard, FocusCard, PrepFocusCard, QuietFocusCard, StartsSoonFocusCard } from '@/features/today/Focus';
+import { DebriefFocusCard, FocusCard, PrepFocusCard, QuietFocusCard, StartsSoonFocusCard } from '@/features/today/FocusCards';
 import { FinishSetupCard } from '@/features/today/GetStarted';
 import { useDoneToday, useNow, useNudgeActions, type DoneEntry } from '@/features/today/hooks';
 import { NewUserToday } from '@/features/today/NewUser';
 import { buildTodayPlan, choosePlan, moreTodayLabel, PLAN_ROWS_SHOWN, planButtonLabel, sortPlanRows, tomorrowItems, type PlanChoice } from '@/features/today/plan';
-import { DoneStrip, PlanHeading } from '@/features/today/Plan';
+import { DoneStrip, PlanHeading } from '@/features/today/PlanParts';
 import { CardFooterButton, CheckInRow, DoneRow, NavRow, SuggestionRow, TaskCard, TaskRow } from '@/features/today/Rows';
 import { showErrorToast, showToast } from '@/features/today/toast';
 import { TodayHeader } from '@/features/today/TodayHeader';
