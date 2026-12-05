@@ -5,6 +5,7 @@ import { RequireAuth, useAuth } from '@/auth/auth'
 import { ToastHost } from '@/components/Toast'
 import { LandingPage } from '@/pages/Landing'
 import { PrivacyPage, TermsPage } from '@/pages/Legal'
+import { SupportPage } from '@/pages/Support'
 
 // Only the landing and legal pages load up front; the rest is fetched when it's opened.
 const SignedInApp = lazy(() => import('@/SignedInApp'))
@@ -29,6 +30,7 @@ export function App() {
           {/* Open signed in or out. */}
           <Route path="/privacy-policy" element={<PrivacyPage />} />
           <Route path="/terms-of-use" element={<TermsPage />} />
+          <Route path="/support" element={<SupportPage />} />
           {/* Short addresses, kept working. */}
           <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="/terms" element={<Navigate to="/terms-of-use" replace />} />

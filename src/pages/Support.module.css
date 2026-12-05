@@ -1,0 +1,15 @@
+/* Support's questions, on the Legal page's layout (Legal.module.css). */
+.q { padding-top: 22px; scroll-margin-top: 80px; }
+.q + .q { margin-top: 6px; border-top: 1px solid #e6ece9; }
+.q h3 { margin: 0 0 8px; font-size: 18px; line-height: 26px; font-weight: 700; color: #10201b; }
+.path { font-weight: 700; color: #10201b; white-space: nowrap; }
+.contactTop { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.contactTop a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.primary { background: #0f7a5a; color: #fff; }
+.primary:hover { background: #0a5b43; }
+.secondary { background: #fff; color: #0f7a5a; border: 1px solid #e6ece9; }
+.secondary:hover { border-color: #0f7a5a; }
+@media (max-width: 600px) {
+  .q h3 { font-size: 17px; line-height: 24px; }
+  .path { white-space: normal; }
+}

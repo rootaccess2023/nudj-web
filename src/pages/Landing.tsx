@@ -657,7 +657,8 @@ export function LandingPage() {
             <div>
               <p>Help</p>
               <a href="#faq">FAQ</a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>Help and support</a>
+              <Link to="/support">Help and support</Link>
+              <a href={`mailto:${CONTACT_EMAIL}`}>Contact us</a>
             </div>
             <div>
               <p>Legal</p>

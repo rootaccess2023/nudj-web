@@ -1,7 +1,7 @@
 /** Site-wide settings. Fill the TODOs before launch. */
 
-// TODO(launch): the address people write to for help, privacy and account requests.
-export const CONTACT_EMAIL = 'support@nudj.app';
+// The address people write to for help, privacy and account requests: the same inbox as the app and API.
+export const CONTACT_EMAIL = 'support@mynudj.com';
 
 /** No country in the path, so Apple sends each visitor to their own storefront. */
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6825964182';
